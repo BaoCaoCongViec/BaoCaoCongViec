@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Báo cáo Ban Trồng Trọt</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f3f6f4; }
+    iframe { width: 100%; height: 100%; border: none; display: block; }
+  </style>
+</head>
+<body>
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbxf2wrsjsCMasKSyUsc_oxTaDM_rBJKe8LFhpOJKSRw4FDE1nteX-TqJ13DP0fCtxgNzg/exec"
+    allow="fullscreen">
+  </iframe>
+</body>
+</html>
