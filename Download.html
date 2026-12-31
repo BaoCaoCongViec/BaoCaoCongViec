@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tải app Báo cáo công việc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --primary: #165932;
+    --primary-l: #1e7342;
+    --primary-d: #0f3f23;
+    --accent: #b88b2e;
+    --bg: #eef2ed;
+    --card: #ffffff;
+    --text: #1c241e;
+    --muted: #556359;
+    --border: #d4ddd6;
+    --ok-bg: #e2f5e8;
+    --ok-tx: #14532d;
+    --err-bg: #feecec;
+    --err-tx: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Serif", "Times New Roman", Times, Georgia, serif;
+    font-size: 15px;
+    line-height: 1.55;
+    padding: 0 0 36px;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--primary-d) 0%, var(--primary) 58%, var(--primary-l) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 34px 18px 28px;
+    border-bottom: 3px solid var(--accent);
+    box-shadow: 0 4px 16px rgba(15, 63, 35, 0.2);
+  }
+  .logo-badge {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 12px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: 0.3px; }
+  .hero p { margin: 0; font-size: 14.5px; opacity: 0.92; }
+  .wrap { max-width: 480px; margin: -18px auto 0; padding: 0 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 16px rgba(22, 89, 50, 0.08);
+  }
+  .ver-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .pill {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: var(--ok-bg);
+    color: var(--ok-tx);
+  }
+  .pill-warn {
+    background: var(--err-bg);
+    color: var(--err-tx);
+  }
+  .note-box {
+    background: #f6faf6;
+    border: 1px solid #cfe0d4;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: var(--primary-d);
+    margin-bottom: 14px;
+    display: none;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, var(--primary-l) 0%, var(--primary) 100%);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(22, 89, 50, 0.22);
+  }
+  .btn-outline {
+    background: #fff;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+  }
+  .btn-disabled {
+    background: #e5eae6;
+    color: var(--muted);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .qr-wrap { text-align: center; padding-top: 4px; }
+  .qr-wrap img {
+    width: 196px;
+    height: 196px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    background: #fff;
+  }
+  .qr-caption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: var(--primary-d);
+    border-bottom: 1px solid #e6ece7;
+    padding-bottom: 6px;
+  }
+  ol { margin: 0; padding-left: 20px; font-size: 14px; }
+  ol li { margin-bottom: 6px; }
+  .footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="logo-badge">🌽</div>
+    <h1>Báo cáo công việc</h1>
+    <p>Ứng dụng báo cáo công việc hằng ngày</p>
+  </div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="ver-row">
+        <span id="verPill" class="pill">Phiên bản 1.0</span>
+        <span id="forcePill" class="pill pill-warn" style="display:none">Bắt buộc cập nhật</span>
+      </div>
+      <div id="noteBox" class="note-box"></div>
+
+      <a id="apkBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">Tải ứng dụng Android (.APK)</a>
+      <a id="webBtn" class="btn btn-outline" href="https://baocaocongviec.github.io/BaoCaoCongViec/">Mở trực tiếp trên trình duyệt</a>
+    </div>
+
+    <div class="card qr-wrap">
+      <h2>Quét mã QR để chia sẻ trang tải</h2>
+      <img id="qrImg" alt="Mã QR tải app Báo cáo công việc" src="">
+      <div class="qr-caption">Dành cho điện thoại Android &amp; iPhone</div>
+    </div>
+
+    <div class="card">
+      <h2>Hướng dẫn cài đặt nhanh</h2>
+      <ol>
+        <li><b>Android (cài file .APK):</b> Bấm nút <b>Tải ứng dụng Android (.APK)</b> → mở file vừa tải → chọn <b>Cài đặt</b> (cho phép cài từ nguồn trình duyệt nếu máy hỏi).</li>
+        <li><b>iPhone hoặc không muốn cài APK:</b> Bấm <b>Mở trực tiếp trên trình duyệt</b> → bấm biểu tượng <b>Chia sẻ</b> (hoặc dấu 3 chấm) → chọn <b>Thêm vào màn hình chính</b>.</li>
+        <li>Khi đã có app, các bản nâng cấp giao diện/tính năng sau này sẽ <b>tự động cập nhật</b> mà không cần cài lại.</li>
+      </ol>
+    </div>
+
+    <div class="footer">Báo cáo công việc • Hệ thống nội bộ</div>
+  </div>
+
+<script>
+  var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxf2wrsjsCMasKSyUsc_oxTaDM_rBJKe8LFhpOJKSRw4FDE1nteX-TqJ13DP0fCtxgNzg/exec?api=meta';
+  var DEFAULT_WEB_URL = 'https://baocaocongviec.github.io/BaoCaoCongViec/';
+  var PAGE_URL = window.location.href.split('#')[0];
+
+  function setupQr() {
+    var qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(PAGE_URL);
+    document.getElementById('qrImg').src = qrUrl;
+  }
+
+  function applyConfig(cfg) {
+    var ver = (cfg && cfg.version) ? cfg.version : '1.0';
+    var webUrl = (cfg && cfg.shareUrl) ? cfg.shareUrl : DEFAULT_WEB_URL;
+    var apkUrl = (cfg && cfg.apkUrl) ? cfg.apkUrl.trim() : '';
+    var force = Boolean(cfg && cfg.forceUpdate);
+    var note = (cfg && cfg.note) ? cfg.note.trim() : '';
+
+    document.getElementById('verPill').textContent = 'Phiên bản ' + ver;
+    document.getElementById('forcePill').style.display = force ? 'inline-block' : 'none';
+    document.getElementById('webBtn').href = webUrl;
+
+    var noteBox = document.getElementById('noteBox');
+    if (note) {
+      noteBox.textContent = note;
+      noteBox.style.display = 'block';
+    }
+
+    var apkBtn = document.getElementById('apkBtn');
+    if (apkUrl) {
+      apkBtn.href = apkUrl;
+      apkBtn.textContent = 'Tải ứng dụng Android (.APK) — v' + ver;
+      apkBtn.className = 'btn btn-primary';
+    } else {
+      apkBtn.href = webUrl;
+      apkBtn.textContent = 'Chưa có file APK — Bấm để mở bản Web';
+      apkBtn.className = 'btn btn-primary';
+    }
+  }
+
+  setupQr();
+  applyConfig(null);
+
+  fetch(GAS_API_URL)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data && data.appConfig) applyConfig(data.appConfig);
+    })
+    .catch(function() {});
+</script>
+</body>
+</html>
