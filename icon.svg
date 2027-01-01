@@ -1,47 +1,89 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1e7342"/>
+    <linearGradient id="boardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22814b"/>
+      <stop offset="55%" stop-color="#165932"/>
       <stop offset="100%" stop-color="#0f3f23"/>
     </linearGradient>
-    <filter id="sh" x="-10%" y="-10%" width="125%" height="125%">
-      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#082414" flood-opacity="0.28"/>
-    </filter>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ebd07c"/>
+      <stop offset="55%" stop-color="#d4a843"/>
+      <stop offset="100%" stop-color="#b58624"/>
+    </linearGradient>
+    <linearGradient id="leafLeft" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1f7f47"/>
+      <stop offset="100%" stop-color="#4bc272"/>
+    </linearGradient>
+    <linearGradient id="leafRight" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#166534"/>
+      <stop offset="100%" stop-color="#3eb063"/>
+    </linearGradient>
+    <linearGradient id="sheetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef3ef"/>
+    </linearGradient>
   </defs>
-  <!-- Background -->
-  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
-  <!-- Subtle inner border -->
-  <rect x="14" y="14" width="484" height="484" rx="96" fill="none" stroke="#d4a843" stroke-opacity="0.22" stroke-width="3"/>
-  <!-- Clipboard body -->
-  <g filter="url(#sh)">
-    <rect x="130" y="128" width="216" height="278" rx="28" fill="#faf9f5"/>
-    <!-- Symmetric top clip -->
-    <rect x="180" y="108" width="116" height="42" rx="16" fill="#d4a843"/>
-    <circle cx="238" cy="108" r="20" fill="#d4a843"/>
-    <circle cx="238" cy="108" r="8" fill="#165932"/>
-  </g>
-  <!-- Checklist lines & checkmarks -->
-  <g stroke="#d4a843" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M168 206 l14 14 l26 -28"/>
-    <line x1="232" y1="208" x2="306" y2="208"/>
-    <path d="M168 270 l14 14 l26 -28"/>
-    <line x1="232" y1="272" x2="294" y2="272"/>
-    <path d="M168 334 l14 14 l26 -28"/>
-    <line x1="232" y1="336" x2="276" y2="336"/>
-  </g>
-  <!-- Sprout / Leaf emblem -->
+
+  <!-- Centered Clipboard (no outer background frame) -->
+  <rect x="78" y="62" width="336" height="414" rx="48" fill="url(#boardGrad)"/>
+  <rect x="81" y="65" width="330" height="408" rx="45" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3"/>
+
+  <!-- White inner paper sheet -->
+  <rect x="108" y="102" width="276" height="342" rx="28" fill="url(#sheetGrad)"/>
+
+  <!-- Gold metallic clipboard clip (centered at x=246) -->
   <g>
-    <!-- Main stem -->
-    <path d="M352 406 C352 336 346 286 382 222" fill="none" stroke="#165932" stroke-width="24" stroke-linecap="round"/>
-    <path d="M352 406 C352 336 346 286 382 222" fill="none" stroke="#d4a843" stroke-width="11" stroke-linecap="round"/>
-    <!-- Left leaf -->
-    <path d="M348 318 C302 310 278 274 282 232 C324 236 354 268 348 318 Z" fill="#165932"/>
-    <path d="M341 308 C308 300 292 274 294 244 C324 248 345 272 341 308 Z" fill="#faf9f5" stroke="#d4a843" stroke-width="8.5" stroke-linejoin="round"/>
-    <!-- Top right leaf -->
-    <path d="M376 238 C362 190 388 156 426 150 C432 192 414 230 376 238 Z" fill="#165932"/>
-    <path d="M382 228 C372 194 390 168 416 162 C420 192 406 220 382 228 Z" fill="#faf9f5" stroke="#d4a843" stroke-width="8.5" stroke-linejoin="round"/>
-    <!-- Lower right leaf -->
-    <path d="M362 326 C398 318 426 290 434 252 C394 250 364 276 362 326 Z" fill="#165932"/>
-    <path d="M370 316 C396 310 416 288 422 262 C396 260 374 280 370 316 Z" fill="#faf9f5" stroke="#d4a843" stroke-width="8.5" stroke-linejoin="round"/>
+    <rect x="168" y="96" width="156" height="24" rx="12" fill="#0d351d" fill-opacity="0.22"/>
+    <path d="M206 60 A40 40 0 0 1 286 60 Z" fill="url(#goldGrad)"/>
+    <rect x="162" y="50" width="168" height="60" rx="22" fill="url(#goldGrad)"/>
+    <rect x="176" y="57" width="140" height="10" rx="5" fill="#fff7d6" fill-opacity="0.55"/>
+    <circle cx="246" cy="56" r="14" fill="#165932"/>
+    <circle cx="246" cy="56" r="14" fill="none" stroke="#fff3c4" stroke-opacity="0.55" stroke-width="2"/>
+  </g>
+
+  <!-- Checklist Row 1 -->
+  <g>
+    <rect x="136" y="160" width="48" height="48" rx="14" fill="#e4f4ea"/>
+    <path d="M148 184 L157 193 L174 175" fill="none" stroke="#166534" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="200" y="174" width="150" height="20" rx="10" fill="url(#goldGrad)"/>
+  </g>
+
+  <!-- Checklist Row 2 -->
+  <g>
+    <rect x="136" y="238" width="48" height="48" rx="14" fill="#e4f4ea"/>
+    <path d="M148 262 L157 271 L174 253" fill="none" stroke="#166534" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="200" y="252" width="96" height="20" rx="10" fill="#2b7a4b"/>
+  </g>
+
+  <!-- Checklist Row 3 -->
+  <g>
+    <rect x="136" y="316" width="48" height="48" rx="14" fill="#e4f4ea"/>
+    <path d="M148 340 L157 349 L174 331" fill="none" stroke="#166534" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="200" y="330" width="70" height="20" rx="10" fill="#2b7a4b"/>
+  </g>
+
+  <!-- Subtle bottom bar -->
+  <rect x="136" y="396" width="118" height="14" rx="7" fill="#c7d8cd"/>
+
+  <!-- 2-Leaf Sprout overlapping directly on lower-right of clipboard (NO circle!) -->
+  <g>
+    <!-- Crisp white knockout halo behind sprout so it pops cleanly over the board & paper -->
+    <g fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M360 458 C360 412 360 368 372 328"/>
+      <path d="M360 378 C298 376 266 328 274 276 C328 278 366 320 360 378 Z"/>
+      <path d="M368 364 C370 302 410 264 462 262 C458 318 424 360 368 364 Z"/>
+    </g>
+
+    <!-- Stem -->
+    <path d="M360 458 C360 412 360 368 372 328" fill="none" stroke="#18723d" stroke-width="20" stroke-linecap="round"/>
+    <path d="M360 458 C360 412 360 368 372 328" fill="none" stroke="url(#goldGrad)" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Left Leaf -->
+    <path d="M360 378 C298 376 266 328 274 276 C328 278 366 320 360 378 Z" fill="url(#leafLeft)"/>
+    <path d="M352 368 C324 342 302 316 286 292" fill="none" stroke="#e9fae8" stroke-width="5.5" stroke-linecap="round" stroke-opacity="0.88"/>
+
+    <!-- Right Leaf -->
+    <path d="M368 364 C370 302 410 264 462 262 C458 318 424 360 368 364 Z" fill="url(#leafRight)"/>
+    <path d="M376 354 C402 326 426 300 448 276" fill="none" stroke="#e9fae8" stroke-width="5.5" stroke-linecap="round" stroke-opacity="0.88"/>
   </g>
 </svg>
