@@ -150,7 +150,7 @@
 </head>
 <body>
   <div class="hero">
-    <div class="logo-badge">🌽</div>
+    <div class="logo-badge" style="background:rgba(255,255,255,0.92);padding:8px;"><img src="icon.svg" alt="Báo cáo công việc" style="width:100%;height:100%;object-fit:contain;display:block;"></div>
     <h1>Báo cáo công việc</h1>
     <p>Ứng dụng báo cáo công việc hằng ngày</p>
   </div>
@@ -163,7 +163,7 @@
       </div>
       <div id="noteBox" class="note-box"></div>
 
-      <a id="apkBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">Tải ứng dụng Android (.APK)</a>
+      <a id="apkBtn" class="btn btn-primary" href="https://baocaocongviec.github.io/BaoCaoCongViec/BaoCaoCongViec.apk" target="_blank" rel="noopener">Tải ứng dụng Android (.APK)</a>
       <a id="webBtn" class="btn btn-outline" href="https://baocaocongviec.github.io/BaoCaoCongViec/">Mở trực tiếp trên trình duyệt</a>
     </div>
 
@@ -188,6 +188,8 @@
 <script>
   var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxf2wrsjsCMasKSyUsc_oxTaDM_rBJKe8LFhpOJKSRw4FDE1nteX-TqJ13DP0fCtxgNzg/exec?api=meta';
   var DEFAULT_WEB_URL = 'https://baocaocongviec.github.io/BaoCaoCongViec/';
+  var DEFAULT_APK_URL = 'https://baocaocongviec.github.io/BaoCaoCongViec/BaoCaoCongViec.apk';
+  var CACHE_KEY = 'bccv_dl_cfg_v1';
   var PAGE_URL = window.location.href.split('#')[0];
 
   function setupQr() {
@@ -195,12 +197,13 @@
     document.getElementById('qrImg').src = qrUrl;
   }
 
-  function applyConfig(cfg) {
+  function applyConfig(cfg, fromServer) {
     var ver = (cfg && cfg.version) ? cfg.version : '1.0';
     var webUrl = (cfg && cfg.shareUrl) ? cfg.shareUrl : DEFAULT_WEB_URL;
-    var apkUrl = (cfg && cfg.apkUrl) ? cfg.apkUrl.trim() : '';
+    var hasApkKey = cfg && Object.prototype.hasOwnProperty.call(cfg, 'apkUrl');
+    var apkUrl = hasApkKey ? String(cfg.apkUrl || '').trim() : DEFAULT_APK_URL;
     var force = Boolean(cfg && cfg.forceUpdate);
-    var note = (cfg && cfg.note) ? cfg.note.trim() : '';
+    var note = (cfg && cfg.note) ? String(cfg.note).trim() : '';
 
     document.getElementById('verPill').textContent = 'Phiên bản ' + ver;
     document.getElementById('forcePill').style.display = force ? 'inline-block' : 'none';
@@ -210,6 +213,8 @@
     if (note) {
       noteBox.textContent = note;
       noteBox.style.display = 'block';
+    } else {
+      noteBox.style.display = 'none';
     }
 
     var apkBtn = document.getElementById('apkBtn');
@@ -217,7 +222,7 @@
       apkBtn.href = apkUrl;
       apkBtn.textContent = 'Tải ứng dụng Android (.APK) — v' + ver;
       apkBtn.className = 'btn btn-primary';
-    } else {
+    } else if (fromServer) {
       apkBtn.href = webUrl;
       apkBtn.textContent = 'Chưa có file APK — Bấm để mở bản Web';
       apkBtn.className = 'btn btn-primary';
@@ -225,12 +230,17 @@
   }
 
   setupQr();
-  applyConfig(null);
+  var cachedCfg = null;
+  try { cachedCfg = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
+  applyConfig(cachedCfg, false);
 
   fetch(GAS_API_URL)
     .then(function(r) { return r.json(); })
     .then(function(data) {
-      if (data && data.appConfig) applyConfig(data.appConfig);
+      if (data && data.appConfig) {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(data.appConfig)); } catch (e) {}
+        applyConfig(data.appConfig, true);
+      }
     })
     .catch(function() {});
 </script>
