@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e7342"/>
+      <stop offset="100%" stop-color="#0f3f23"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#082414" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <!-- Subtle inner border -->
+  <rect x="14" y="14" width="484" height="484" rx="96" fill="none" stroke="#d4a843" stroke-opacity="0.22" stroke-width="3"/>
+  <!-- Clipboard body -->
+  <g filter="url(#sh)">
+    <rect x="130" y="128" width="216" height="278" rx="28" fill="#faf9f5"/>
+    <!-- Symmetric top clip -->
+    <rect x="180" y="108" width="116" height="42" rx="16" fill="#d4a843"/>
+    <circle cx="238" cy="108" r="20" fill="#d4a843"/>
+    <circle cx="238" cy="108" r="8" fill="#165932"/>
+  </g>
+  <!-- Checklist lines & checkmarks -->
+  <g stroke="#d4a843" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M168 206 l14 14 l26 -28"/>
+    <line x1="232" y1="208" x2="306" y2="208"/>
+    <path d="M168 270 l14 14 l26 -28"/>
+    <line x1="232" y1="272" x2="294" y2="272"/>
+    <path d="M168 334 l14 14 l26 -28"/>
+    <line x1="232" y1="336" x2="276" y2="336"/>
+  </g>
+  <!-- Sprout / Leaf emblem -->
+  <g>
+    <!-- Main stem -->
+    <path d="M352 406 C352 336 346 286 382 222" fill="none" stroke="#165932" stroke-width="24" stroke-linecap="round"/>
+    <path d="M352 406 C352 336 346 286 382 222" fill="none" stroke="#d4a843" stroke-width="11" stroke-linecap="round"/>
+    <!-- Left leaf -->
+    <path d="M348 318 C302 310 278 274 282 232 C324 236 354 268 348 318 Z" fill="#165932"/>
+    <path d="M341 308 C308 300 292 274 294 244 C324 248 345 272 341 308 Z" fill="#faf9f5" stroke="#d4a843" stroke-width="8.5" stroke-linejoin="round"/>
+    <!-- Top right leaf -->
+    <path d="M376 238 C362 190 388 156 426 150 C432 192 414 230 376 238 Z" fill="#165932"/>
+    <path d="M382 228 C372 194 390 168 416 162 C420 192 406 220 382 228 Z" fill="#faf9f5" stroke="#d4a843" stroke-width="8.5" stroke-linejoin="round"/>
+    <!-- Lower right leaf -->
+    <path d="M362 326 C398 318 426 290 434 252 C394 250 364 276 362 326 Z" fill="#165932"/>
+    <path d="M370 316 C396 310 416 288 422 262 C396 260 374 280 370 316 Z" fill="#faf9f5" stroke="#d4a843" stroke-width="8.5" stroke-linejoin="round"/>
+  </g>
+</svg>
